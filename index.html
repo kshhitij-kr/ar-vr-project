@@ -2,26 +2,26 @@
 <html>
   <head>
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
     <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <style>
+      /* Force the background to be transparent so the video shows */
+      body { margin: 0; overflow: hidden; background-color: transparent; }
+      a-scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    </style>
   </head>
 
-  <body style="margin: 0px; overflow: hidden;">
+  <body>
     <a-scene 
       embedded 
-      arjs="sourceType: webcam; facingMode: environment; debugUIEnabled: false;"
-      vr-mode-ui="enabled: false">
+      vr-mode-ui="enabled: false"
+      arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false; facingMode: environment;">
       
       <a-marker preset="hiro">
-        <a-box 
-          position="0 0.5 0" 
-          material="color: #FFD700; opacity: 0.9;"
-          animation="property: rotation; to: 0 360 0; loop: true; dur: 4000">
-        </a-box>
+        <a-box position="0 0.5 0" material="color: yellow; opacity: 0.8;"></a-box>
       </a-marker>
 
       <a-entity camera></a-entity>
-      
     </a-scene>
   </body>
 </html>
